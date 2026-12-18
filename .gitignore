@@ -1,0 +1,11 @@
+# Never commit secrets or runtime data.
+.env
+.env.*
+!.env.example
+server/.env
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+minecraft-plugin/target/
+server/node_modules/

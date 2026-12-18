@@ -1,0 +1,19 @@
+name: WaffleMCBridge
+version: '1.0.0'
+main: com.wafflemc.bridge.WaffleMCBridgePlugin
+api-version: '1.21'
+description: Secure rank delivery bridge between the WaffleMC store and LuckPerms.
+author: WaffleMC
+website: https://wafflemc.xyz
+softdepend: [LuckPerms]
+
+commands:
+  wmcbridge:
+    description: WaffleMCBridge status and configuration reload.
+    usage: /wmcbridge <status|reload>
+    permission: wafflemcbridge.admin
+
+permissions:
+  wafflemcbridge.admin:
+    description: Manage the WaffleMCBridge plugin.
+    default: op

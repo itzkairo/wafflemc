@@ -1,0 +1,13 @@
+{
+  "name": "wafflemc-store-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WaffleMC store backend: orders, payments, automatic rank delivery and admin order management.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,38 @@
+# WaffleMCBridge configuration
+# The plugin makes OUTBOUND HTTPS requests to the website. No port needs to
+# be opened or forwarded on the Minecraft server.
+
+bridge:
+  # Your website backend, e.g. https://wafflemc.vercel.app (no trailing slash).
+  url: "https://your-vercel-domain.vercel.app"
+  # Identifies this server to the backend. Must be listed in BRIDGE_SERVER_IDS.
+  server-id: "wafflemc-main"
+  # Must exactly match BRIDGE_SHARED_SECRET in the website backend .env.
+  # Generate one with: openssl rand -hex 32
+  shared-secret: "CHANGE_ME"
+  # How often to check for paid orders.
+  poll-interval-seconds: 10
+  request-timeout-seconds: 15
+  # Only enable for local development against a plain http:// backend.
+  allow-insecure-http: false
+
+# Website rank key -> LuckPerms group name.
+# The website sends only the key; the group name is resolved here.
+rank-groups:
+  lord: "lord"
+  hero: "hero"
+  warlord: "warlord"
+  noble: "noble"
+  patron: "patron"
+  patron-plus: "patronplus"
+
+luckperms:
+  # Only {username} and {group} are substituted. Both are validated first.
+  command-template: "lp user {username} parent set {group}"
+  # Set to false only if you really do not want the plugin to require LuckPerms.
+  require-luckperms: true
+
+logging:
+  # Delivery history is stored inside the plugin data folder.
+  ledger-file: "delivered-orders.json"
+  ledger-max-entries: 10000
